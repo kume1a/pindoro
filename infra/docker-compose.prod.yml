@@ -15,7 +15,7 @@ x-logging: &logging
 
 services:
   postgis:
-    image: postgis/postgis:16-3.6
+    image: postgis/postgis:16-3.7
     restart: unless-stopped
     logging: *logging
     environment:
@@ -51,7 +51,7 @@ services:
         condition: service_healthy
 
   martin:
-    image: ghcr.io/maplibre/martin:1.16.1
+    image: ghcr.io/maplibre/martin:2.1.0
     restart: unless-stopped
     logging: *logging
     # FiraGO from the checkout serves the map glyphs (/font/{fontstack}/{range}).
@@ -78,7 +78,7 @@ services:
   # Every night at 03:00 UTC: a pg_dump and a copy of each city's street ids into the backups
   # volume, keeping 14 days.
   backup:
-    image: postgis/postgis:16-3.6
+    image: postgis/postgis:16-3.7
     restart: unless-stopped
     logging: *logging
     entrypoint: ["/bin/sh", "-c"]
