@@ -7,7 +7,7 @@ x-database-url: &database-url postgres://${POSTGRES_USER:-pindoro}:${POSTGRES_PA
 
 services:
   postgis:
-    image: postgis/postgis:16-3.6
+    image: postgis/postgis:16-3.7
     platform: linux/amd64 # the image has no arm64 build; Apple Silicon runs it under emulation
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-pindoro}
@@ -61,7 +61,7 @@ services:
         condition: service_started
 
   martin:
-    image: ghcr.io/maplibre/martin:1.16.1
+    image: ghcr.io/maplibre/martin:2.1.0
     # Serves every *.pmtiles in the dir; georgia.pmtiles -> source id `georgia` (/georgia/{z}/{x}/{y}),
     # and FiraGO as map glyphs (/font/{fontstack}/{range}).
     command: ["--font", "/fonts", "/tiles"]
